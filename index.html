@@ -1,0 +1,1184 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHydro — IoT-Based Smart Hydroponic Farming System | Group 18</title>
+  <meta name="description" content="Technical project documentation, fabrication journey, and SolidWorks CAD repository for SmartHydro: IoT-Based Smart Hydroponic Farming System with Automatic Water Circulation. Group 18, Sanjivani University.">
+  <meta name="theme-color" content="#143a2d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    try {
+      if (localStorage.getItem('smarthydro-journal-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a href="#overview" class="brand">
+      <span class="brand-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+      <span class="brand-name">SmartHydro</span>
+    </a>
+    <button id="menuButton" class="menu-button" type="button" aria-label="Open report contents" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <a href="#overview" class="brand">
+      <span class="brand-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+      <span>
+        <span class="brand-name">SmartHydro</span>
+        <span class="brand-meta">Group 18 · Sanjivani University</span>
+      </span>
+    </a>
+
+    <p class="sidebar-label">Report contents</p>
+    <nav class="chapter-nav" aria-label="Report chapters">
+      <a href="#overview" class="chapter-link active"><span class="chapter-no">01</span><span>Overview</span></a>
+      <a href="#principles" class="chapter-link"><span class="chapter-no">02</span><span>Working Principle</span></a>
+      <a href="#electronics" class="chapter-link"><span class="chapter-no">03</span><span>Electronics &amp; Control</span></a>
+      <a href="#journey" class="chapter-link"><span class="chapter-no">04</span><span>Build Journey</span></a>
+      <a href="#cad-model" class="chapter-link"><span class="chapter-no">05</span><span>3D Video &amp; CAD</span></a>
+      <a href="#gallery" class="chapter-link"><span class="chapter-no">06</span><span>Project Gallery</span></a>
+      <a href="#downloads" class="chapter-link"><span class="chapter-no">07</span><span>CAD Downloads</span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-actions">
+        <a href="#downloads" class="btn btn-cream"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CAD Files</a>
+        <button id="themeToggle" class="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <img class="sidebar-logo" src="assets/images/sanjivani_university_logo_light.png" alt="Sanjivani University" width="716" height="496">
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="page">
+    <div class="page-inner">
+
+      <section id="overview" class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-pills">
+              <span class="pill pill-clay">GROUP 18 · SANJIVANI UNIVERSITY</span>
+              <span class="pill pill-leaf pill-dot">PROTOTYPE BUILT</span>
+            </div>
+            <h1 class="hero-title">IoT-Based Smart Hydroponic Farming System with Automatic Water Circulation</h1>
+            <p class="hero-lead">A soil-free farming system using IoT technology. Water and nutrient solution are circulated through four horizontal PVC pipes in a zigzag arrangement, automated by an ESP32 microcontroller coordinating with a relay module and real-time sensors.</p>
+            <div class="hero-actions">
+              <a href="#journey" class="btn btn-solid">See Workshop Build &darr;</a>
+              <a href="#cad-model" class="btn btn-outline">View SolidWorks CAD &darr;</a>
+            </div>
+          </div>
+
+          <figure class="plate">
+            <img class="plate-image" src="assets/images/cad_assem_final_elevation.jpg" width="1024" height="600"
+                 alt="SolidWorks Master Assembly Front Elevation"
+                 data-zoom="assets/images/cad_assem_final_elevation.jpg" data-caption="SolidWorks Master Assembly (Assem_final.SLDASM)">
+            <figcaption class="plate-caption">
+              <span>SOLIDWORKS CAD · Assem_final.SLDASM</span>
+              <a href="#cad-model">Watch Interactive 3D Model Video &darr;</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat"><div class="stat-value">20</div><div class="stat-label">Plants · 5 per pipe</div></div>
+          <div class="stat"><div class="stat-value">4</div><div class="stat-label">3-inch PVC pipes · zigzag</div></div>
+          <div class="stat"><div class="stat-value">4 &times; 4 &times; 2 ft</div><div class="stat-label">Welded MS frame</div></div>
+          <div class="stat"><div class="stat-value">ESP32</div><div class="stat-label">Relay-driven pump control</div></div>
+        </div>
+
+        <div class="crew">
+          <div>
+            <span class="crew-label">Project Team (Group 18)</span>
+            <ol class="crew-list">
+              <li class="crew-member"><span class="crew-initials">OC</span>Omkar Chaudhary</li>
+              <li class="crew-member"><span class="crew-initials">SB</span>Sarthak Boste</li>
+              <li class="crew-member"><span class="crew-initials">DM</span>Darshan Mahajan</li>
+              <li class="crew-member"><span class="crew-initials">RS</span>Rushikesh Sonawane</li>
+            </ol>
+          </div>
+          <div class="crew-guide">
+            <span class="crew-label">Guide</span>
+            <strong>Dr. Kiran Wakchaure</strong>
+          </div>
+        </div>
+
+        <div class="grid-two brief">
+          <div class="card brief-card">
+            <div class="brief-head">
+              <span class="pill pill-clay pill-dot">Problem Statement</span>
+              <span class="brief-note">WATER CONSERVATION &amp; REUSE</span>
+            </div>
+            <p class="brief-text">A significant amount of RO reject water generated in offices, colleges, and institutions is wasted every day. This creates an opportunity to reuse water resources through a smart hydroponic farming system that promotes water conservation and sustainable agriculture by utilizing suitable treated water for plant cultivation.</p>
+          </div>
+          <div class="card brief-card is-solution">
+            <div class="brief-head">
+              <span class="pill pill-leaf pill-dot">Proposed Solution</span>
+              <span class="brief-note">OBJECTIVES &amp; APPROACH</span>
+            </div>
+            <ul class="leaf-list">
+              <li>To develop an IoT-based smart hydroponic farming system that utilizes suitable treated RO reject water for soil-less plant cultivation. The system uses an ESP32, sensors, and automated water circulation to monitor water conditions, control the pump, prevent overflow and reduce water wastage while promoting sustainable agriculture.</li>
+              <li>To reduce water wastage by reusing suitable RO reject water generated in offices and colleges.</li>
+              <li>To develop a soil-less hydroponic farming system using four horizontal PVC pipes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top:1.4rem">
+          <div class="card">
+            <h3 class="card-title tone-water">Project Objectives</h3>
+            <div style="margin-top:1rem">
+            <ul class="leaf-list">
+              <li>Develop an automated hydroponic system that reduces manual monitoring and labor.</li>
+              <li>Control water circulation based on real-time root-zone moisture readings.</li>
+              <li>Monitor nutrient solution temperature continuously using a waterproof probe.</li>
+              <li>Accommodate approximately 20 plants (5 per pipe) using four horizontal 3-inch PVC pipes arranged vertically in a zigzag 3D frame.</li>
+            </ul>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title tone-leaf">Mechanical Structure &amp; Frame Finishing</h3>
+            <div style="margin-top:1rem">
+            <ul class="leaf-list">
+              <li><strong>Frame Dimensions:</strong> Rectangular MS square-pipe frame measuring 4 &times; 4 &times; 2 ft (4' width &times; 4' height &times; 2' depth) fabricated with welded joints.</li>
+              <li><strong>Pipe Arrangement:</strong> Four 3-inch PVC pipes mounted in a zigzag arrangement (Pipe 1 Front, Pipe 2 Back, Pipe 3 Front, Pipe 4 Back) with 9-inch (228.6 mm) vertical centre-to-centre spacing.</li>
+              <li><strong>Surface Finishing:</strong> Welded MS frame is ground smooth, polished, and finished with protective paint/colouring for corrosion prevention in high-humidity environments.</li>
+              <li><strong>Plant Capacity:</strong> Four horizontal pipes accommodating approximately 20 plants in net pots (5 plants per pipe).</li>
+            </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="principles" class="chapter">
+        <header class="chapter-head">
+          <span class="chapter-numeral" aria-hidden="true">02</span>
+          <div>
+            <p class="eyebrow">Chapter 02</p>
+            <h2 class="chapter-title">Working Principle &amp; Circulation System</h2>
+            <p class="chapter-lead">Automated coordination between the ESP32 microcontroller, sensors, relay module, and submersible water pump in a closed-loop irrigation system.</p>
+          </div>
+        </header>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="flow-dot">01</span>
+            <span class="flow-tag">STEP 01</span>
+            <h4>Sensor Telemetry Acquisition</h4>
+            <p>The capacitive moisture sensor positioned in the plant root zone and the waterproof DS18B20 temperature probe in the reservoir continuously acquire real-time environmental data and feed telemetry to the ESP32.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-dot">02</span>
+            <span class="flow-tag">STEP 02</span>
+            <h4>ESP32 Analysis &amp; Relay Coordination</h4>
+            <p>The ESP32 processes and analyses moisture and temperature data in real time. It coordinates with the submersible pump through a dedicated Relay Module, which provides electrical isolation and precise switching control.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-dot">03</span>
+            <span class="flow-tag">STEP 03</span>
+            <h4>Automated Irrigation &amp; Pump Action</h4>
+            <p>When moisture decreases around the plant roots and drops below the calibrated threshold, the ESP32 triggers the relay to start the water pump. Once the required moisture level is gained, the pump automatically stops.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:2.2rem">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Defined Operating Cycles &amp; Automation Flow</h3>
+              <p class="card-sub">Complete closed-loop coordination sequence executed by the ESP32 and Relay Module.</p>
+            </div>
+            <span class="pill pill-leaf">Closed-Loop Automation</span>
+          </div>
+          <div class="cycle-grid">
+            <div class="cycle">
+              <span class="cycle-tag">CYCLE 01</span>
+              <h4>Standby Monitoring</h4>
+              <p>ESP32 continuously samples root-zone moisture and reservoir temperature. The relay module remains OPEN; pump is idle, allowing plant roots to breathe.</p>
+            </div>
+            <div class="cycle">
+              <span class="cycle-tag">CYCLE 02</span>
+              <h4>Moisture Deficit Detection</h4>
+              <p>When moisture decreases around the plant roots and drops below calibrated threshold (&le; 40%), the ESP32 analyzes the deficit and initiates irrigation logic.</p>
+            </div>
+            <div class="cycle">
+              <span class="cycle-tag">CYCLE 03</span>
+              <h4>Relay Trigger &amp; Circulation</h4>
+              <p>ESP32 drives GPIO 26 HIGH to trigger the Relay Module. The relay closes, energizing the pump. Nutrient solution rises through the supply pipe into Pipe 1 and cascades across all 4 zigzag tiers.</p>
+            </div>
+            <div class="cycle">
+              <span class="cycle-tag">CYCLE 04</span>
+              <h4>Moisture Regained &amp; Cut-Off</h4>
+              <p>As nutrient solution reaches plant roots, moisture levels rise. Once target moisture is reached (&ge; 65%), ESP32 opens the relay to stop the pump. Excess solution returns to reservoir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.4rem">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">01. Automatic Water Circulation Schematic</h3>
+            </div>
+            <span class="pill pill-water">Reservoir on Right · Orthogonal Riser · 4 Zigzag Tiers</span>
+          </div>
+          <div class="blueprint">
+            <svg role="img" aria-label="Automatic water circulation schematic" viewBox="0 0 920 370" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6fd0de" />
+                  <stop offset="100%" stop-color="#8bd9a0" />
+                </linearGradient>
+                <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#6fd0de"/>
+                </marker>
+                <marker id="arrowOrange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef7f45"/>
+                </marker>
+                <marker id="arrowDrain" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8bd9a0"/>
+                </marker>
+              </defs>
+
+              
+              <rect x="120" y="40" width="560" height="40" rx="6" fill="#1d4234" stroke="#6fd0de" stroke-width="2"/>
+              <text x="140" y="64" fill="#f3eee0" font-size="12" font-family="Plus Jakarta Sans" font-weight="600">PIPE 1 (TOP) — 5 CUPS</text>
+              <circle cx="340" cy="60" r="10" fill="#6fd0de"/>
+              <circle cx="410" cy="60" r="10" fill="#6fd0de"/>
+              <circle cx="480" cy="60" r="10" fill="#6fd0de"/>
+              <circle cx="550" cy="60" r="10" fill="#6fd0de"/>
+              <circle cx="620" cy="60" r="10" fill="#6fd0de"/>
+
+              
+              <rect x="645" y="22" width="65" height="26" rx="4" fill="#2f7d55" stroke="#8bd9a0" stroke-width="1.5"/>
+              <text x="677" y="38" fill="#ffffff" font-size="9" font-family="IBM Plex Mono" font-weight="700" text-anchor="middle">ESP32</text>
+
+              
+              <rect x="725" y="22" width="65" height="26" rx="4" fill="#4a2f1a" stroke="#f2a65a" stroke-width="1.5"/>
+              <text x="757" y="38" fill="#f2a65a" font-size="9" font-family="IBM Plex Mono" font-weight="700" text-anchor="middle">RELAY</text>
+
+              
+              <path d="M 710 35 L 725 35" fill="none" stroke="#8bd9a0" stroke-width="2" stroke-dasharray="3,2"/>
+
+              
+              <path d="M 120 60 L 80 60 L 80 120 L 120 120" fill="none" stroke="#0f241c" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 120 60 L 80 60 L 80 120 L 120 120" fill="none" stroke="#6fd0de" stroke-width="3" marker-end="url(#arrow)"/>
+
+              
+              <rect x="120" y="100" width="560" height="40" rx="6" fill="#173528" stroke="#3d6654" stroke-width="2"/>
+              <text x="140" y="124" fill="#f3eee0" font-size="12" font-family="Plus Jakarta Sans" font-weight="600">PIPE 2 — 5 CUPS</text>
+              <circle cx="340" cy="120" r="10" fill="#f0c05a"/>
+              <circle cx="410" cy="120" r="10" fill="#f0c05a"/>
+              <circle cx="480" cy="120" r="10" fill="#f0c05a"/>
+              <circle cx="550" cy="120" r="10" fill="#f0c05a"/>
+              <circle cx="620" cy="120" r="10" fill="#f0c05a"/>
+
+              
+              <path d="M 680 120 L 720 120 L 720 180 L 680 180" fill="none" stroke="#0f241c" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 680 120 L 720 120 L 720 180 L 680 180" fill="none" stroke="#6fd0de" stroke-width="3" marker-end="url(#arrow)"/>
+
+              
+              <rect x="120" y="160" width="560" height="40" rx="6" fill="#1d4234" stroke="#6fd0de" stroke-width="2"/>
+              <text x="140" y="184" fill="#f3eee0" font-size="12" font-family="Plus Jakarta Sans" font-weight="600">PIPE 3 — 5 CUPS</text>
+              <circle cx="340" cy="180" r="10" fill="#8bd9a0"/>
+              <circle cx="410" cy="180" r="10" fill="#8bd9a0"/>
+              <circle cx="480" cy="180" r="10" fill="#8bd9a0"/>
+              <circle cx="550" cy="180" r="10" fill="#8bd9a0"/>
+              <circle cx="620" cy="180" r="10" fill="#8bd9a0"/>
+
+              
+              <path d="M 120 180 L 80 180 L 80 240 L 120 240" fill="none" stroke="#0f241c" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 120 180 L 80 180 L 80 240 L 120 240" fill="none" stroke="#6fd0de" stroke-width="3" marker-end="url(#arrow)"/>
+
+              
+              <rect x="120" y="220" width="560" height="40" rx="6" fill="#173528" stroke="#3d6654" stroke-width="2"/>
+              <text x="140" y="244" fill="#f3eee0" font-size="12" font-family="Plus Jakarta Sans" font-weight="600">PIPE 4 (BOTTOM) — 5 CUPS</text>
+              <circle cx="340" cy="240" r="10" fill="#6fd0de"/>
+              <circle cx="410" cy="240" r="10" fill="#6fd0de"/>
+              <circle cx="480" cy="240" r="10" fill="#6fd0de"/>
+              <circle cx="550" cy="240" r="10" fill="#6fd0de"/>
+              <circle cx="620" cy="240" r="10" fill="#6fd0de"/>
+
+              
+              <path d="M 680 240 L 760 240 L 760 265" fill="none" stroke="#0f241c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 680 240 L 760 240 L 760 265" fill="none" stroke="#8bd9a0" stroke-width="4" marker-end="url(#arrowDrain)"/>
+              <text x="690" y="227" fill="#8bd9a0" font-size="10" font-family="IBM Plex Mono" font-weight="600">Drain Return</text>
+
+              
+              <polygon points="755,230 855,230 835,335 775,335" fill="#173528" stroke="#3d6654" stroke-width="2"/>
+              <polygon points="760,250 850,250 832,330 778,330" fill="rgba(111, 208, 222, 0.22)"/>
+              <text x="805" y="268" fill="#6fd0de" font-size="10" font-family="IBM Plex Mono" font-weight="700" text-anchor="middle">RESERVOIR</text>
+
+              
+              <rect x="785" y="285" width="40" height="35" rx="4" fill="#0f241c" stroke="#6fd0de" stroke-width="2"/>
+              <text x="805" y="306" fill="#6fd0de" font-size="8" font-family="IBM Plex Mono" font-weight="700" text-anchor="middle">PUMP</text>
+
+              
+              
+              <path d="M 805 285 L 805 60 L 680 60" fill="none" stroke="#ef7f45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 805 200 L 805 150" fill="none" stroke="#ef7f45" stroke-width="5" marker-end="url(#arrowOrange)"/>
+              <path d="M 740 60 L 700 60" fill="none" stroke="#ef7f45" stroke-width="5" marker-end="url(#arrowOrange)"/>
+
+              <text x="818" y="130" fill="#ef7f45" font-size="11" font-family="IBM Plex Mono" font-weight="700">Straight Orange</text>
+              <text x="818" y="145" fill="#ef7f45" font-size="11" font-family="IBM Plex Mono" font-weight="700">Riser Supply</text>
+              <text x="818" y="160" fill="#a9bdb2" font-size="9" font-family="Plus Jakarta Sans">Orthogonal Routing</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="electronics" class="chapter">
+        <header class="chapter-head">
+          <span class="chapter-numeral" aria-hidden="true">03</span>
+          <div>
+            <p class="eyebrow">Chapter 03</p>
+            <h2 class="chapter-title">Electronics, Sensors &amp; Control Logic</h2>
+            <p class="chapter-lead">The hardware components used in our system and their automated control logic.</p>
+          </div>
+        </header>
+
+        <div class="part-grid" data-zoom-group>
+          <article class="part">
+            <div class="part-photo" data-zoom="assets/images/electronics/01_hw_esp32_microcontroller_board.jpg" data-caption="ESP32 NodeMCU 38-Pin Microcontroller Board with DuPont Wiring">
+              <img src="assets/images/electronics/01_hw_esp32_microcontroller_board.jpg" alt="ESP32 Microcontroller Board" loading="lazy" width="1024" height="576">
+              <span class="part-number">01</span>
+            </div>
+            <div class="part-body">
+              <span class="pill pill-leaf">CONTROLLER</span>
+              <h4>ESP32 NodeMCU</h4>
+              <div class="part-meta">38-Pin WROOM-32 · Dual-Core 240MHz</div>
+              <p class="part-desc">Central IoT processing unit executing real-time ADC telemetry sampling, closed-loop hysteresis logic, and automated pump relay output control.</p>
+            </div>
+          </article>
+          <article class="part">
+            <div class="part-photo" data-zoom="assets/images/electronics/02_hw_relay_module_5v.jpg" data-caption="1-Channel 5V Optocoupler Relay Module (JQC-3F-05VDC-C)">
+              <img src="assets/images/electronics/02_hw_relay_module_5v.jpg" alt="5V Relay Module" loading="lazy" width="1024" height="576">
+              <span class="part-number">02</span>
+            </div>
+            <div class="part-body">
+              <span class="pill pill-leaf">RELAY SWITCH</span>
+              <h4>5V Relay Module</h4>
+              <div class="part-meta">JQC-3F-05VDC-C · 10A 250VAC Switching</div>
+              <p class="part-desc">Provides optical galvanic isolation between the sensitive 3.3V microcontroller logic and the high-voltage submersible pump circuit.</p>
+            </div>
+          </article>
+          <article class="part">
+            <div class="part-photo" data-zoom="assets/images/electronics/03_hw_moisture_sensor_module.jpg" data-caption="Soil Moisture Sensor Probe and LM393 Voltage Comparator Board">
+              <img src="assets/images/electronics/03_hw_moisture_sensor_module.jpg" alt="Soil Moisture Sensor" loading="lazy" width="1024" height="576">
+              <span class="part-number">03</span>
+            </div>
+            <div class="part-body">
+              <span class="pill pill-leaf">MOISTURE SENSING</span>
+              <h4>Moisture Sensor &amp; Comparator</h4>
+              <div class="part-meta">HW-103 v1.2 / LM393 · GPIO 34 (ADC)</div>
+              <p class="part-desc">Dual-probe sensor positioned in the top growth pipe to acquire continuous root-zone dielectric moisture saturation readings.</p>
+            </div>
+          </article>
+          <article class="part">
+            <div class="part-photo" data-zoom="assets/images/electronics/04_hw_ds18b20_temperature_probe.jpg" data-caption="DS18B20 Stainless Steel Waterproof Temperature Sensor Probe">
+              <img src="assets/images/electronics/04_hw_ds18b20_temperature_probe.jpg" alt="DS18B20 Temp Probe" loading="lazy" width="1024" height="576">
+              <span class="part-number">04</span>
+            </div>
+            <div class="part-body">
+              <span class="pill pill-leaf">THERMAL TELEMETRY</span>
+              <h4>DS18B20 Temperature Probe</h4>
+              <div class="part-meta">1-Wire Digital Bus · GPIO 04 (±0.5°C)</div>
+              <p class="part-desc">Stainless steel encapsulated submersible probe continuously monitoring nutrient solution temperature in the reservoir bucket.</p>
+            </div>
+          </article>
+          <article class="part">
+            <div class="part-photo" data-zoom="assets/images/electronics/05_hw_submersible_water_pump.jpg" data-caption="TU Travel Universe 18W Submersible Water Pump (1100 L/h, Hmax 1.8m, IPX8)">
+              <img src="assets/images/electronics/05_hw_submersible_water_pump.jpg" alt="Submersible Water Pump" loading="lazy" width="1024" height="576">
+              <span class="part-number">05</span>
+            </div>
+            <div class="part-body">
+              <span class="pill pill-leaf">HYDRAULIC ACTUATOR</span>
+              <h4>Submersible Water Pump</h4>
+              <div class="part-meta">TU 18W · 1100 L/h · Hmax 1.8m · IPX8</div>
+              <p class="part-desc">High-lift continuous-duty hydraulic pump providing pressurized nutrient solution circulation from the reservoir up through the vertical riser to Pipe 1.</p>
+            </div>
+          </article>
+          <article class="part">
+            <div class="part-photo" data-zoom="assets/images/electronics/06_hw_water_level_sensor_hw038.jpg" data-caption="HW-038 Water Level and Depth Droplet Sensor Board">
+              <img src="assets/images/electronics/06_hw_water_level_sensor_hw038.jpg" alt="HW-038 Water Level Sensor" loading="lazy" width="576" height="1024">
+              <span class="part-number">06</span>
+            </div>
+            <div class="part-body">
+              <span class="pill pill-clay">RESERVOIR SAFETY</span>
+              <h4>Water Level Sensor (HW-038)</h4>
+              <div class="part-meta">HW-038 · GPIO 35 (ADC) · Run-Dry Guard</div>
+              <p class="part-desc">Measures reservoir fluid depth using parallel conducting traces. Automatically interlocks and halts pump actuation if reservoir water drops below safety levels to prevent pump burnout.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">ESP32 &amp; Relay Coordination Architecture</h3>
+              <p class="card-sub">Automated coordination sequence between sensors, microcontroller analysis, relay switching, and pump actuation.</p>
+            </div>
+            <span class="pill pill-water">Closed-Loop Control</span>
+          </div>
+          <div class="grid-two">
+          <div class="column">
+            <h4 class="column-title tone-water">1. Sensor Data Acquisition &amp; Real-Time Analysis</h4>
+            <p class="column-note">The ESP32 microcontroller continuously reads real-time environmental telemetry from the root zone and reservoir:</p>
+            <ul class="leaf-list">
+              <li><strong>Capacitive Moisture Sensor (GPIO 34):</strong> Monitors moisture saturation around the plant root zone in the grow pipes.</li>
+              <li><strong>DS18B20 Temperature Probe (GPIO 04):</strong> Continuously tracks nutrient solution temperature in the reservoir bucket.</li>
+              <li><strong>Water Level Sensor HW-038 (GPIO 35):</strong> Continuously monitors buffer reservoir liquid level depth to implement dry-run pump safety interlocks.</li>
+              <li><strong>Microcontroller Analysis:</strong> ESP32 algorithms process raw ADC telemetry to detect moisture depletion and evaluate safety thresholds.</li>
+            </ul>
+          </div>
+          <div class="column">
+            <h4 class="column-title tone-leaf">2. Relay Module Switching &amp; Pump Action</h4>
+            <p class="column-note">The ESP32 coordinates directly with the submersible pump through the Relay Module:</p>
+            <ul class="leaf-list">
+              <li><strong>Pump Activation:</strong> When moisture falls below the calibrated threshold and water level is safe, ESP32 drives GPIO 26 HIGH, closing the relay contacts to start the pump.</li>
+              <li><strong>Pump Cut-Off:</strong> When optimal root moisture is gained, ESP32 drives GPIO 26 LOW, opening the relay to cut pump power and allow root oxygenation.</li>
+              <li><strong>Run-Dry Safety Interlock:</strong> If HW-038 level sensor detects low reservoir volume, the ESP32 locks out pump actuation to prevent pump cavitation and dry burnout.</li>
+              <li><strong>Galvanic Isolation:</strong> The optocoupler relay module protects the ESP32 from inductive kickback voltages generated by the water pump motor.</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="chapter">
+        <header class="chapter-head">
+          <span class="chapter-numeral" aria-hidden="true">04</span>
+          <div>
+            <p class="eyebrow">Chapter 04</p>
+            <h2 class="chapter-title">Fabrication Journey &amp; Workshop Build Photos</h2>
+            <p class="chapter-lead">Actual photographs from the workshop documenting cutting, welding, pipe slotting, and final assembly at Sanjivani University.</p>
+          </div>
+        </header>
+
+        <div class="journey" data-zoom-group>
+          <article class="journey-step">
+            <div class="journey-text">
+              <span class="journey-count">01</span>
+              <span class="journey-tag">WORKSHOP STEP 01</span>
+              <h3>Cutting MS Square Pipes with Chop Saw</h3>
+              <p>Cutting the 20 mm Mild Steel square pipes to required dimensions on the workshop abrasive chop saw to build the 4 &times; 4 &times; 2 ft frame.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo is-portrait" data-zoom="assets/images/workshop_cutting_frame.jpg" data-caption="Cutting MS square pipe using abrasive chop saw">
+              <img src="assets/images/workshop_cutting_frame.jpg" alt="Cutting MS square pipe with abrasive chop saw" loading="lazy" width="576" height="1024">
+              <figcaption><span>View Workshop Photo</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+          <article class="journey-step">
+            <div class="journey-text">
+              <span class="journey-count">02</span>
+              <span class="journey-tag">WORKSHOP STEP 02</span>
+              <h3>Welding the Base &amp; Structural Box Frame</h3>
+              <p>Arc welding the rectangular MS square pipe frame base and upright vertical posts on the welding table.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo" data-zoom="assets/images/workshop_welding_frame.jpg" data-caption="Welding the MS rectangular frame on the welding table">
+              <img src="assets/images/workshop_welding_frame.jpg" alt="Welding the MS frame" loading="lazy" width="1024" height="576">
+              <figcaption><span>View Workshop Photo</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+          <article class="journey-step">
+            <div class="journey-text">
+              <span class="journey-count">03</span>
+              <span class="journey-tag">WORKSHOP STEP 03</span>
+              <h3>Measuring &amp; Marking 3-Inch PVC Pipes</h3>
+              <p>Marking 5 hole positions on each of the four 3-inch PVC pipes using a steel scale and marker for uniform plant spacing.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo is-portrait" data-zoom="assets/images/workshop_marking_pvc_pipes.jpg" data-caption="Measuring hole spacing on PVC pipes">
+              <img src="assets/images/workshop_marking_pvc_pipes.jpg" alt="Measuring hole spacing on PVC pipes" loading="lazy" width="576" height="1024">
+              <figcaption><span>View Workshop Photo</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+          <article class="journey-step">
+            <div class="journey-text">
+              <span class="journey-count">04</span>
+              <span class="journey-tag">WORKSHOP STEP 04</span>
+              <h3>Cutting Apertures &amp; Testing Net Cup Fit</h3>
+              <p>Cutting the apertures in the PVC pipes and checking the seating fit of the grow cups.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo is-portrait" data-zoom="assets/images/workshop_cutting_pvc_slots.jpg" data-caption="Cutting slots in PVC pipe and verifying net cup fit">
+              <img src="assets/images/workshop_cutting_pvc_slots.jpg" alt="Cutting slots in PVC pipe" loading="lazy" width="576" height="1024">
+              <figcaption><span>View Workshop Photo</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+          <article class="journey-step">
+            <div class="journey-text">
+              <span class="journey-count">05</span>
+              <span class="journey-tag">WORKSHOP STEP 05</span>
+              <h3>Four Completed Growth Pipes with End Caps</h3>
+              <p>All four 3-inch PVC pipes prepared with 5 plant apertures each and fitted with end caps and hose drain fittings.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo" data-zoom="assets/images/workshop_finished_pvc_pipes.jpg" data-caption="Four finished 3-inch PVC pipes with end caps">
+              <img src="assets/images/workshop_finished_pvc_pipes.jpg" alt="Four finished PVC pipes" loading="lazy" width="1024" height="576">
+              <figcaption><span>View Workshop Photo</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+          <article class="journey-step is-wide">
+            <div class="journey-text">
+              <span class="journey-count">06</span>
+              <span class="journey-tag">WORKSHOP STEP 06</span>
+              <h3>Frame Surface Finishing: Polishing &amp; Protective Colouring</h3>
+              <p>Preparing the fabricated 4 &times; 4 &times; 2 ft MS frame: hand-polishing and smoothing all welded joints with emery paper to eliminate burrs, slag, and oxidation, followed by applying a uniform protective spray paint colour coating to prevent rust and corrosion in high-humidity hydroponic operation.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo is-portrait" data-zoom="assets/images/workshop_polishing_frame.jpg" data-caption="Hand polishing and smoothing MS frame joints with emery paper">
+              <img src="assets/images/workshop_polishing_frame.jpg" alt="Hand polishing and smoothing MS frame joints with emery paper" loading="lazy" width="576" height="1024">
+              <figcaption><span>STAGE 01 · SURFACE POLISHING</span><span>Enlarge +</span></figcaption>
+            </figure>
+            <figure class="photo is-portrait" data-zoom="assets/images/workshop_painting_frame.jpg" data-caption="Applying protective spray paint and colouring to MS frame">
+              <img src="assets/images/workshop_painting_frame.jpg" alt="Applying protective spray paint and colouring to MS frame" loading="lazy" width="576" height="1024">
+              <figcaption><span>STAGE 02 · PROTECTIVE COLOURING</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+          <article class="journey-step">
+            <div class="journey-text">
+              <span class="journey-count">07</span>
+              <span class="journey-tag">WORKSHOP STEP 07</span>
+              <h3>Completed Rig Assembled on Stand with Hose</h3>
+              <p>The completed MS stand with the four PVC pipes mounted on their brackets, inter-pipe hose routing, and end caps verified on campus.</p>
+            </div>
+            <div class="journey-photos">
+            <figure class="photo" data-zoom="assets/images/workshop_full_rig_assembled.jpg" data-caption="Full hydroponic rig assembled on frame with hose routing at Sanjivani College Campus">
+              <img src="assets/images/workshop_full_rig_assembled.jpg" alt="Completed rig assembled on stand" loading="lazy" width="1024" height="768">
+              <figcaption><span>View Workshop Photo</span><span>Enlarge +</span></figcaption>
+            </figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="cad-model" class="chapter">
+        <header class="chapter-head">
+          <span class="chapter-numeral" aria-hidden="true">05</span>
+          <div>
+            <p class="eyebrow">Chapter 05</p>
+            <h2 class="chapter-title">SolidWorks 3D Model Video &amp; Mechanical Architecture</h2>
+            <p class="chapter-lead">Interactive 3D model video and verified SolidWorks assembly (Assem_final.SLDASM). Experience the 360° cinematic orbit, live water circulation, and mechanical architecture.</p>
+          </div>
+        </header>
+
+        <div class="viewer-card">
+          <div class="viewer-toolbar">
+            <div class="viewer-tabs">
+              <button id="btnTab3DVideo" class="viewer-button active" type="button" title="View interactive 3D model video">
+                <span class="live-dot"></span> 3D Model Video
+              </button>
+              <button id="btnTabCadPhoto" class="viewer-button" type="button" title="View verified SolidWorks CAD screenshot">
+                SolidWorks CAD Screenshot
+              </button>
+            </div>
+            <div class="viewer-actions">
+              <button id="btnToggleWaterFlow" class="viewer-button active" type="button" title="Toggle Water Circulation Flow">Water Flow</button>
+              <button id="btnVideoFullscreen" class="viewer-button" type="button" title="Fullscreen View">Fullscreen</button>
+            </div>
+          </div>
+
+          <div id="threeVideoWrapper" class="viewer-stage">
+            <div id="threeVideoContainer" class="viewer-canvas"></div>
+            <div class="viewer-presets">
+              <button class="cam-preset-btn active" data-view="orbit" type="button">360° Orbit</button>
+              <button class="cam-preset-btn" data-view="front" type="button">Front View</button>
+              <button class="cam-preset-btn" data-view="iso" type="button">Isometric</button>
+              <button class="cam-preset-btn" data-view="reservoir" type="button">Reservoir</button>
+              <button class="cam-preset-btn" data-view="top" type="button">Top View</button>
+            </div>
+            <div class="viewer-controls">
+              <div class="viewer-track"><div id="videoScrubberProgress" class="viewer-progress"></div></div>
+              <div class="viewer-row">
+                <div class="viewer-row-left">
+                  <button id="btnVideoPlay" class="viewer-button" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> Pause 3D Video</button>
+                  <span id="videoTimecode" class="viewer-timecode">00:00 / 00:20</span>
+                </div>
+                <span class="viewer-timecode">4K 60FPS · Assem_final.SLDASM</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="staticCadPhotoWrapper" class="viewer-photo">
+            <div class="viewer-photo-frame" data-zoom="assets/images/cad_assem_final_elevation.jpg" data-caption="SolidWorks Master Assembly Front Elevation (Assem_final.SLDASM)">
+              <img src="assets/images/cad_assem_final_elevation.jpg" alt="SolidWorks Master Assembly Front Elevation" width="1024" height="600">
+              <p class="viewer-photo-hint">Click image to enlarge fullscreen</p>
+            </div>
+            <button class="viewer-button active" type="button" onclick="window.show3DVideoMode();">Return to 3D Video</button>
+          </div>
+        </div>
+
+        <div class="card demo-video-card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title tone-water">Smart Hydroponic System Operation &amp; Demonstration Video</h3>
+              <p class="card-sub">Physical rig live demonstration showing automated water circulation, submersible pump operation, and vertical 4-tier hydroponic flow.</p>
+            </div>
+            <span class="pill pill-leaf pill-dot">Operational Footage</span>
+          </div>
+          <div class="demo-video-wrap">
+            <video controls preload="metadata" playsinline class="demo-video-player" poster="assets/images/workshop_full_rig_assembled.jpg">
+              <source src="assets/videos/smart_hydro_physical_demo_v2.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="demo-tags">
+            <span class="demo-tag">ESP32 Automated Cycle</span>
+            <span class="demo-tag">4-Tier Zigzag PVC Pipe Flow</span>
+            <span class="demo-tag">Net Cup Root Moistening</span>
+            <span class="demo-tag">Gravity Return Drainage</span>
+            <span class="demo-tag">️ Fabricated at Sanjivani University</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">SolidWorks Mechanical &amp; Hydraulic Specifications</h3>
+              <p class="card-sub">Engineering parameters verified against the physical fabricated prototype.</p>
+            </div>
+            <span class="pill pill-water">Verified Assembly Data</span>
+          </div>
+          <div class="grid-two">
+          <div class="column">
+            <h4 class="column-title tone-water">Mechanical Frame &amp; Growth Channels</h4>
+            <ul class="leaf-list">
+              <li><strong>Frame Dimensions:</strong> Rectangular MS square-pipe frame measuring 4 &times; 4 &times; 2 ft (4' width &times; 4' height &times; 2' depth), fabricated with welded joints, polished, and finished with protective colouring.</li>
+              <li><strong>Growth Pipe Geometry:</strong> Four horizontal 3-inch PVC pipes mounted in a vertical zigzag arrangement across the frame.</li>
+              <li><strong>Vertical Pitch:</strong> Recommended vertical centre-to-centre spacing of 9 inches (228.6 mm) between adjacent pipes.</li>
+              <li><strong>Alternating Alignment:</strong> Pipe 1 at front, Pipe 2 at back, Pipe 3 at front, and Pipe 4 at back for structural rigidity and plant spacing.</li>
+            </ul>
+          </div>
+          <div class="column">
+            <h4 class="column-title tone-leaf">Hydraulic Architecture &amp; Component Layout</h4>
+            <ul class="leaf-list">
+              <li><strong>Plant Capacity:</strong> 5 net cup apertures per pipe (20 plants total), fitted with net pots for plant cultivation.</li>
+              <li><strong>Right Reservoir Bucket:</strong> Nutrient solution container positioned on the floor to the right of the stand frame.</li>
+              <li><strong>Riser Supply Pipe:</strong> Straight orthogonal orange supply pipe routing nutrient solution from the pump up to Pipe 1 top inlet.</li>
+              <li><strong>Inter-Tier Elbows &amp; Drain:</strong> Inter-pipe elbow hose loops transferring fluid between tiers, with a horizontal straight drain pipe returning effluent directly to the bucket.</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="chapter">
+        <header class="chapter-head">
+          <span class="chapter-numeral" aria-hidden="true">06</span>
+          <div>
+            <p class="eyebrow">Chapter 06</p>
+            <h2 class="chapter-title">Unified Project Gallery</h2>
+            <p class="chapter-lead">All workshop fabrication photos, SolidWorks CAD screenshots, and IoT hardware photos in one unified gallery. Click any image to view in full resolution.</p>
+          </div>
+        </header>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all" type="button">All Media (34)</button>
+          <button class="filter-btn" data-filter="workshop" type="button">Workshop Build (10)</button>
+          <button class="filter-btn" data-filter="cad" type="button">SolidWorks CAD (18)</button>
+          <button class="filter-btn" data-filter="electronics" type="button">IoT Hardware &amp; Sensors (6)</button>
+        </div>
+
+        <div class="gallery" id="galleryGrid" data-zoom-group>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_full_rig_assembled.jpg" data-caption="Completed rig assembled on stand with PVC pipes and orange hose at Sanjivani College Campus">
+            <img src="assets/images/workshop_full_rig_assembled.jpg" alt="Completed rig assembled on stand" loading="lazy" width="1024" height="768">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Fully Assembled Rig on Campus</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_frame_pipes_structure.jpg" data-caption="Welded MS frame stand with 4 horizontal PVC pipes mounted on brackets">
+            <img src="assets/images/workshop_frame_pipes_structure.jpg" alt="Welded MS frame stand with pipes" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>MS Frame &amp; Pipes Stand Structure</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_cutting_frame.jpg" data-caption="Cutting MS square pipe using abrasive chop saw">
+            <img src="assets/images/workshop_cutting_frame.jpg" alt="Cutting frame on chop saw" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Cutting MS Pipe on Chop Saw</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_welding_frame.jpg" data-caption="Arc welding the rectangular MS square pipe frame base">
+            <img src="assets/images/workshop_welding_frame.jpg" alt="Arc welding frame base" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Arc Welding Frame Base</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_welding_brackets.jpg" data-caption="Welding pipe support brackets on the frame">
+            <img src="assets/images/workshop_welding_brackets.jpg" alt="Welding pipe brackets" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Welding Saddle Brackets</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_marking_pvc_pipes.jpg" data-caption="Measuring and marking 5 plant hole positions on 3-inch PVC pipes">
+            <img src="assets/images/workshop_marking_pvc_pipes.jpg" alt="Marking PVC pipes" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Marking 5-Hole Pitch on PVC</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_cutting_pvc_slots.jpg" data-caption="Cutting square slots in PVC pipe and verifying net cup fit">
+            <img src="assets/images/workshop_cutting_pvc_slots.jpg" alt="Cutting PVC slots" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Cutting Slots &amp; Testing Net Cup</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_finished_pvc_pipes.jpg" data-caption="Four finished 3-inch PVC pipes with end caps">
+            <img src="assets/images/workshop_finished_pvc_pipes.jpg" alt="Four finished PVC pipes" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>4 Finished Slotted PVC Pipes</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_polishing_frame.jpg" data-caption="Team members hand-polishing and smoothing welded joints of the MS frame with emery paper">
+            <img src="assets/images/workshop_polishing_frame.jpg" alt="Hand polishing welded MS frame joints" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Frame Surface Polishing</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="workshop" data-zoom="assets/images/workshop_painting_frame.jpg" data-caption="Team members applying protective spray paint and colouring to the 4x4x2 ft MS frame">
+            <img src="assets/images/workshop_painting_frame.jpg" alt="Applying protective spray paint to MS frame" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">WORKSHOP</span>
+              <h4>Frame Spray Painting &amp; Colouring</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_assem_final_elevation.jpg" data-caption="SolidWorks Master Assembly (Assem_final.SLDASM) showing complete 4-tier rig, reservoir bucket, pump, and sensor integration">
+            <img src="assets/images/cad_assem_final_elevation.jpg" alt="SolidWorks Master Assembly (Assem_final.SLDASM)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Master Rig Assembly (Assem_final)</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_hydroponic_stand_assembly.jpg" data-caption="SolidWorks Stand Sub-Assembly (hydroponic_stand.SLDASM) with four 3-inch PVC pipes mounted on welded brackets and riser line">
+            <img src="assets/images/cad_hydroponic_stand_assembly.jpg" alt="Hydroponic Stand Assembly (hydroponic_stand.SLDASM)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Hydroponic Stand Assembly</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_esp32_soil_moisture_assembly.jpg" data-caption="SolidWorks Sensor &amp; Microcontroller Sub-Assembly (ESP32_Soil_Moisture_Assembly.SLDASM) with DevKit, moisture sensor, and wiring">
+            <img src="assets/images/cad_esp32_soil_moisture_assembly.jpg" alt="ESP32 &amp; Sensor Assembly (ESP32_Soil_Moisture_Assembly.SLDASM)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>ESP32 &amp; Sensor Sub-Assembly</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_hydroponic_system_stand.jpg" data-caption="SolidWorks MS Stand Frame Structure (hydroponic_system_stand.SLDPRT) — 4x4x2 ft welded Mild Steel rectangular frame">
+            <img src="assets/images/cad_hydroponic_system_stand.jpg" alt="MS Stand Frame Structure (hydroponic_system_stand.SLDPRT)" loading="lazy" width="1024" height="602">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>MS Stand Frame Structure</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_bucket.jpg" data-caption="SolidWorks Nutrient Reservoir Bucket (bucket.SLDPRT) with handle, overflow port, and drain return inlet">
+            <img src="assets/images/cad_bucket.jpg" alt="Nutrient Reservoir Bucket (bucket.SLDPRT)" loading="lazy" width="1024" height="602">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Nutrient Reservoir Bucket</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_pipe.jpg" data-caption="SolidWorks 3-Inch PVC Growth Channel (pipe.SLDPRT) with 5 precision net cup aperture cutouts">
+            <img src="assets/images/cad_pipe.jpg" alt="3-Inch PVC Growth Pipe (pipe.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>3-Inch Slotted PVC Pipe</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_pipe_o2.jpg" data-caption="SolidWorks Inter-Tier Fluid Transfer Pipe (pipe_.o2.SLDPRT) transferring nutrient solution between growth tiers">
+            <img src="assets/images/cad_pipe_o2.jpg" alt="Inter-Tier Transfer Pipe (pipe_.o2.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Inter-Tier Transfer Pipe</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_pipe_buttom.jpg" data-caption="SolidWorks PVC Growth Pipe End Cap (pipe_buttom.SLDPRT) with central drain port">
+            <img src="assets/images/cad_pipe_buttom.jpg" alt="Pipe End Cap with Drain Hole (pipe_buttom.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Pipe End Cap with Drain Port</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_12_elbow_fitting.jpg" data-caption="SolidWorks 90-Degree Barbed Elbow Connector (12.SLDPRT) for inter-pipe hydraulic transfer loops">
+            <img src="assets/images/cad_12_elbow_fitting.jpg" alt="90° Barbed Elbow Fitting (12.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>90° Barbed Elbow Fitting</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_straight_drain_fitting.jpg" data-caption="SolidWorks Straight Barbed Drain Connector (Straight_Drain_Fitting.SLDPRT) for reservoir return">
+            <img src="assets/images/cad_straight_drain_fitting.jpg" alt="Straight Drain Fitting (Straight_Drain_Fitting.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Straight Drain Fitting</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_drain_return_hose.jpg" data-caption="SolidWorks Flexible Effluent Drain Hose (Drain_Return_Hose.SLDPRT) routing solution back into reservoir">
+            <img src="assets/images/cad_drain_return_hose.jpg" alt="Drain Return Hose (Drain_Return_Hose.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Drain Return Hose</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_riser_pipe_l1_supply.jpg" data-caption="SolidWorks Vertical Supply Riser Pipe (riser_pipe_L1_supply.SLDPRT) delivering solution from submersible pump to Pipe 1">
+            <img src="assets/images/cad_riser_pipe_l1_supply.jpg" alt="Supply Riser Pipe (riser_pipe_L1_supply.SLDPRT)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Vertical Supply Riser Pipe</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_submersible_pump.jpg" data-caption="SolidWorks Submersible Water Pump Model (submersible_pump.SLDPRT) with intake grille and barbed supply outlet">
+            <img src="assets/images/cad_submersible_pump.jpg" alt="Submersible Water Pump (submersible_pump.SLDPRT)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Submersible Water Pump</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_pump_power_cable.jpg" data-caption="SolidWorks Submersible Pump AC Power Cable &amp; Plug (Pump_Power_Cable.SLDPRT)">
+            <img src="assets/images/cad_pump_power_cable.jpg" alt="Pump Power Cable &amp; Plug (Pump_Power_Cable.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Pump Power Cable &amp; Plug</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_hydro_net_cup.jpg" data-caption="SolidWorks Hydroponic Net Grow Cup (Hydro_Net_Cup.SLDPRT) with lateral slots and base drainage">
+            <img src="assets/images/cad_hydro_net_cup.jpg" alt="Hydroponic Net Cup (Hydro_Net_Cup.SLDPRT)" loading="lazy" width="1024" height="601">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Hydroponic Net Grow Cup</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_ds18b20_temperature_probe.jpg" data-caption="SolidWorks Waterproof DS18B20 Temperature Probe (DS18B20_Temperature_Probe.SLDPRT) with stainless steel encapsulation">
+            <img src="assets/images/cad_ds18b20_temperature_probe.jpg" alt="DS18B20 Temperature Probe (DS18B20_Temperature_Probe.SLDPRT)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>DS18B20 Temperature Probe</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_sensior_hydrophonic.jpg" data-caption="SolidWorks Hydroponic Sensor Bracket Board (sensior_hydrophonic.SLDPRT) for ESP32 and sensor pin headers">
+            <img src="assets/images/cad_sensior_hydrophonic.jpg" alt="Hydroponic Sensor Mount Board (sensior_hydrophonic.SLDPRT)" loading="lazy" width="1024" height="602">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Hydroponic Sensor Mount Board</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="cad" data-zoom="assets/images/cad_cup1_sensor_wiring.jpg" data-caption="SolidWorks Multi-Conductor Sensor DuPont Wiring Harness (Cup1_Sensor_Wiring.SLDPRT)">
+            <img src="assets/images/cad_cup1_sensor_wiring.jpg" alt="Sensor DuPont Wiring Harness (Cup1_Sensor_Wiring.SLDPRT)" loading="lazy" width="1024" height="600">
+            <figcaption>
+              <span class="gallery-tag">SOLIDWORKS CAD</span>
+              <h4>Sensor DuPont Wiring Harness</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="electronics" data-zoom="assets/images/electronics/01_hw_esp32_microcontroller_board.jpg" data-caption="ESP32 NodeMCU 38-Pin Microcontroller Board with DuPont Wiring Harness">
+            <img src="assets/images/electronics/01_hw_esp32_microcontroller_board.jpg" alt="ESP32 Microcontroller Board" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">ELECTRONICS</span>
+              <h4>ESP32 NodeMCU Controller</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="electronics" data-zoom="assets/images/electronics/02_hw_relay_module_5v.jpg" data-caption="1-Channel 5V Optocoupler Relay Module (JQC-3F-05VDC-C)">
+            <img src="assets/images/electronics/02_hw_relay_module_5v.jpg" alt="5V Relay Module" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">ELECTRONICS</span>
+              <h4>5V Relay Module (JQC-3F)</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="electronics" data-zoom="assets/images/electronics/03_hw_moisture_sensor_module.jpg" data-caption="Soil Moisture Sensor Probe and LM393 Voltage Comparator Board">
+            <img src="assets/images/electronics/03_hw_moisture_sensor_module.jpg" alt="Soil Moisture Sensor" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">ELECTRONICS</span>
+              <h4>Moisture Probe &amp; LM393 Comparator</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="electronics" data-zoom="assets/images/electronics/04_hw_ds18b20_temperature_probe.jpg" data-caption="DS18B20 Stainless Steel Waterproof Temperature Sensor Probe">
+            <img src="assets/images/electronics/04_hw_ds18b20_temperature_probe.jpg" alt="DS18B20 Temp Probe" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">ELECTRONICS</span>
+              <h4>DS18B20 Temperature Probe</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="electronics" data-zoom="assets/images/electronics/05_hw_submersible_water_pump.jpg" data-caption="TU Travel Universe 18W Submersible Water Pump (1100 L/h, Hmax 1.8m, IPX8)">
+            <img src="assets/images/electronics/05_hw_submersible_water_pump.jpg" alt="Submersible Water Pump" loading="lazy" width="1024" height="576">
+            <figcaption>
+              <span class="gallery-tag">ELECTRONICS</span>
+              <h4>Submersible Water Pump (18W)</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item" data-category="electronics" data-zoom="assets/images/electronics/06_hw_water_level_sensor_hw038.jpg" data-caption="HW-038 Water Level and Depth Droplet Sensor Board with Parallel Conductive Traces">
+            <img src="assets/images/electronics/06_hw_water_level_sensor_hw038.jpg" alt="HW-038 Water Level Sensor" loading="lazy" width="576" height="1024">
+            <figcaption>
+              <span class="gallery-tag">ELECTRONICS</span>
+              <h4>Water Level Sensor (HW-038)</h4>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="downloads" class="chapter">
+        <header class="chapter-head">
+          <span class="chapter-numeral" aria-hidden="true">07</span>
+          <div>
+            <p class="eyebrow">Chapter 07</p>
+            <h2 class="chapter-title">SolidWorks CAD Files &amp; Downloads</h2>
+            <p class="chapter-lead">All 23 SolidWorks CAD parts, sub-assemblies, the master assembly (Assem_final.SLDASM), and the master ZIP archive are accessible for direct download.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">SolidWorks Files Repository</h3>
+              <p class="card-sub">Click any download button to download the genuine SolidWorks part or assembly file.</p>
+            </div>
+            <span class="pill pill-leaf">SolidWorks CAD (23 Files)</span>
+          </div>
+          <div class="file-table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr><th>Component / Assembly</th><th>File Name</th><th>Type</th><th>File Size</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+              <tr class="group-row"><td colspan="5">Master &amp; Sub-Assemblies</td></tr>
+              <tr class="is-assembly">
+                <td><strong>Master System Assembly</strong></td>
+                <td><code>Assem_final.SLDASM</code></td>
+                <td><span class="pill pill-clay">.SLDASM</span></td>
+                <td class="file-size">2.52 MB</td>
+                <td><a href="cad/Assem_final.SLDASM" download="Assem_final.SLDASM" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDASM</a></td>
+              </tr>
+              <tr class="is-assembly">
+                <td><strong>ESP32 &amp; Soil Moisture Assembly</strong></td>
+                <td><code>ESP32_Soil_Moisture_Assembly.SLDASM</code></td>
+                <td><span class="pill pill-clay">.SLDASM</span></td>
+                <td class="file-size">1.42 MB</td>
+                <td><a href="cad/ESP32_Soil_Moisture_Assembly.SLDASM" download="ESP32_Soil_Moisture_Assembly.SLDASM" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDASM</a></td>
+              </tr>
+              <tr class="is-assembly">
+                <td><strong>Hydroponic Stand Assembly</strong></td>
+                <td><code>hydroponic_stand.SLDASM</code></td>
+                <td><span class="pill pill-clay">.SLDASM</span></td>
+                <td class="file-size">823 KB</td>
+                <td><a href="cad/hydroponic_stand.SLDASM" download="hydroponic_stand.SLDASM" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDASM</a></td>
+              </tr>
+              <tr class="group-row"><td colspan="5">Electronics &amp; Sensor Models</td></tr>
+              <tr>
+                <td><strong>ESP32 DevKit V1 Board</strong></td>
+                <td><code>ESP32-DevKit-V1.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">5.13 MB</td>
+                <td><a href="cad/ESP32-DevKit-V1.SLDPRT" download="ESP32-DevKit-V1.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Capacitive Soil Moisture Sensor</strong></td>
+                <td><code>Soil_Moisture_Sensor.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">1.34 MB</td>
+                <td><a href="cad/Soil_Moisture_Sensor.SLDPRT" download="Soil_Moisture_Sensor.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>DS18B20 Temperature Probe</strong></td>
+                <td><code>DS18B20_Temperature_Probe.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">406 KB</td>
+                <td><a href="cad/DS18B20_Temperature_Probe.SLDPRT" download="DS18B20_Temperature_Probe.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Hydrophonic Sensor Bracket</strong></td>
+                <td><code>sensior_hydrophonic.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">976 KB</td>
+                <td><a href="cad/sensior_hydrophonic.SLDPRT" download="sensior_hydrophonic.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Sensor Wiring Harness</strong></td>
+                <td><code>Cup1_Sensor_Wiring.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">656 KB</td>
+                <td><a href="cad/Cup1_Sensor_Wiring.SLDPRT" download="Cup1_Sensor_Wiring.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Jumper Wire (Signal L)</strong></td>
+                <td><code>Jumper_Wire_FF_L_Signal.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">1.16 MB</td>
+                <td><a href="cad/Jumper_Wire_FF_L_Signal.SLDPRT" download="Jumper_Wire_FF_L_Signal.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Jumper Wire (Probe U)</strong></td>
+                <td><code>Jumper_Wire_FF_U_Probe.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">925 KB</td>
+                <td><a href="cad/Jumper_Wire_FF_U_Probe.SLDPRT" download="Jumper_Wire_FF_U_Probe.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr class="group-row"><td colspan="5">Structure &amp; Frame</td></tr>
+              <tr>
+                <td><strong>Hydroponic System Stand Structure</strong></td>
+                <td><code>hydroponic_system_stand.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">312 KB</td>
+                <td><a href="cad/hydroponic_system_stand.SLDPRT" download="hydroponic_system_stand.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Nutrient Reservoir Bucket</strong></td>
+                <td><code>bucket.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">188 KB</td>
+                <td><a href="cad/bucket.SLDPRT" download="bucket.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr class="group-row"><td colspan="5">Piping &amp; Plumbing</td></tr>
+              <tr>
+                <td><strong>Growth Channel Pipe (3-Inch PVC)</strong></td>
+                <td><code>pipe.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">71 KB</td>
+                <td><a href="cad/pipe.SLDPRT" download="pipe.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Transfer Growth Pipe</strong></td>
+                <td><code>pipe_.o2.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">153 KB</td>
+                <td><a href="cad/pipe_.o2.SLDPRT" download="pipe_.o2.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Bottom Growth Pipe</strong></td>
+                <td><code>pipe_buttom.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">104 KB</td>
+                <td><a href="cad/pipe_buttom.SLDPRT" download="pipe_buttom.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Elbow Fitting / Union</strong></td>
+                <td><code>12.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">136 KB</td>
+                <td><a href="cad/12.SLDPRT" download="12.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Hydroponic Net Cup</strong></td>
+                <td><code>Hydro_Net_Cup.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">1.10 MB</td>
+                <td><a href="cad/Hydro_Net_Cup.SLDPRT" download="Hydro_Net_Cup.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Supply Riser Pipe</strong></td>
+                <td><code>riser_pipe_L1_supply.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">297 KB</td>
+                <td><a href="cad/riser_pipe_L1_supply.SLDPRT" download="riser_pipe_L1_supply.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Submersible Water Pump</strong></td>
+                <td><code>submersible_pump.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">136 KB</td>
+                <td><a href="cad/submersible_pump.SLDPRT" download="submersible_pump.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Pump Power Cable</strong></td>
+                <td><code>Pump_Power_Cable.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">242 KB</td>
+                <td><a href="cad/Pump_Power_Cable.SLDPRT" download="Pump_Power_Cable.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Drain Return Hose</strong></td>
+                <td><code>Drain_Return_Hose.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">232 KB</td>
+                <td><a href="cad/Drain_Return_Hose.SLDPRT" download="Drain_Return_Hose.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Straight Drain Fitting</strong></td>
+                <td><code>Straight_Drain_Fitting.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">62 KB</td>
+                <td><a href="cad/Straight_Drain_Fitting.SLDPRT" download="Straight_Drain_Fitting.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              <tr>
+                <td><strong>Bucket Inlet Pipe</strong></td>
+                <td><code>Bucket_Inlet_Pipe.SLDPRT</code></td>
+                <td><span class="pill pill-water">.SLDPRT</span></td>
+                <td class="file-size">90 KB</td>
+                <td><a href="cad/Bucket_Inlet_Pipe.SLDPRT" download="Bucket_Inlet_Pipe.SLDPRT" class="file-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .SLDPRT</a></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bundle">
+            <div>
+              <h4>Download Complete SolidWorks CAD Bundle (.ZIP)</h4>
+              <p>Contains all 23 genuine SolidWorks files (<code>Assem_final.SLDASM</code>, sub-assemblies, and 20 component parts) in one single ZIP package (18.0 MB).</p>
+            </div>
+            <a href="cad/SmartHydro_SolidWorks_CAD_Group18.zip" download class="btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All CAD Files (.ZIP)</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>
+          <h3>SmartHydro — Group 18</h3>
+          <p>IoT-Based Smart Hydroponic Farming System with Automatic Water Circulation</p>
+          <p class="footer-institute">Department of Mechanical Engineering · Sanjivani University</p>
+          <img class="footer-logo for-light" src="assets/images/sanjivani_university_logo.png" alt="Sanjivani University" width="716" height="496" loading="lazy">
+          <img class="footer-logo for-dark" src="assets/images/sanjivani_university_logo_light.png" alt="Sanjivani University" width="716" height="496" loading="lazy">
+        </div>
+        <div>
+          <h4>Project Team (Group 18)</h4>
+          <ol class="footer-team">
+            <li>Omkar Chaudhary</li>
+            <li>Sarthak Boste</li>
+            <li>Darshan Mahajan</li>
+            <li>Rushikesh Sonawane</li>
+          </ol>
+          <p>Project Guide: <strong>Dr. Kiran Wakchaure</strong></p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button id="lightboxClose" class="lightbox-button lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <button id="lightboxPrev" class="lightbox-button lightbox-prev" type="button" aria-label="Previous image">&lsaquo;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" src="" alt="">
+      <figcaption class="lightbox-caption">
+        <span id="lightboxCaption"></span>
+        <span id="lightboxCount" class="lightbox-count"></span>
+      </figcaption>
+    </figure>
+    <button id="lightboxNext" class="lightbox-button lightbox-next" type="button" aria-label="Next image">&rsaquo;</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="assets/js/viewer3d.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

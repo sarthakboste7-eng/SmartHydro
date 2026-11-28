@@ -1,0 +1,7 @@
+Timestamp,Ambient_Temp_C,Ambient_RH_pct,Reservoir_Temp_C,Root_Moisture_pct,Pump_State,Flow_Rate_LPM,EC_mS_cm,pH,Lettuce_Leaf_Count,Notes
+2026-11-17 08:00:00,24.5,58,20.2,38,1,5.1,1.35,5.92,8,Pump triggered on moisture threshold
+2026-11-17 08:15:00,24.8,57,20.3,67,0,0.0,1.36,5.91,8,Moisture satisfied - pump cutoff
+2026-11-17 09:00:00,25.4,55,20.5,61,0,0.0,1.35,5.93,8,Roots well aerated
+2026-11-17 10:00:00,26.2,52,20.8,53,0,0.0,1.37,5.90,8,Steady evapotranspiration
+2026-11-17 11:00:00,27.1,49,21.1,42,0,0.0,1.38,5.88,8,Moisture declining toward threshold
+2026-11-17 11:30:00,27.8,48,21.3,39,1,5.0,1.37,5.89,8,Second automatic cycle triggered
