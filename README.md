@@ -108,7 +108,7 @@ SmartHydro/
 │   │   ├── cad_*.jpg
 │   │   └── workshop_*.jpg
 │   └── videos/
-│       └── smart_hydro_physical_demo_v2.mp4
+│       └── sarthak_project_video.mp4
 ├── cad/
 │   ├── Assem_final.SLDASM
 │   ├── *.SLDASM / *.SLDPRT
